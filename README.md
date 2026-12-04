@@ -2,11 +2,13 @@
 
 **一組鍵鼠、一個螢幕，無縫操作兩台區網電腦。**
 
-CrossDesk 是以 Rust 開發的 Windows 區網跨電腦控制工具，結合軟體 KVM、鍵鼠共享、即時遠端桌面與剪貼簿傳輸。將滑鼠推向螢幕邊緣，即可切換至另一台電腦，讓目前的螢幕直接顯示對方桌面；反向滑回，即恢復本機操作。
+DeskKVM 是以 Rust 開發的 Windows 區網跨電腦控制工具，結合軟體 KVM、鍵鼠共享、即時遠端桌面與剪貼簿傳輸。將滑鼠推向螢幕邊緣，即可切換至另一台電腦，讓目前的螢幕直接顯示對方桌面；反向滑回，即恢復本機操作。
 
 不需要實體 KVM 切換器、中央伺服器、雲端帳號或網際網路服務。兩台電腦使用相同的程式即可。
 
 **目前版本：v0.6.0（開發預覽版）｜Windows 10 / 11｜Rust**
+
+> 更名公告：本專案原名 CrossDesk，現正式更名為 DeskKVM，以避免與其他同名軟體混淆。目前僅更新專案名稱與 GitHub 說明；v0.6.0 的執行檔、程式視窗及資料目錄仍沿用原名稱，功能及配對資料不受影響。
 
 ## 主要特色
 
@@ -28,12 +30,12 @@ CrossDesk 是以 Rust 開發的 Windows 區網跨電腦控制工具，結合軟�
 - 操作同一區網內的監控、行政或開發工作站。
 - 在兩台電腦之間複製文字、截圖與檔案。
 
-CrossDesk 著重日常桌面操作及清晰的文字顯示，而非高變動畫面的影片串流或遊戲遠端控制。
+DeskKVM 著重日常桌面操作及清晰的文字顯示，而非高變動畫面的影片串流或遊戲遠端控制。
 
 ## 下載與建置
 
-- [GitHub Releases](https://github.com/ddmmbb-2/CrossDesk/releases)：若有發布預編譯 EXE，可由此下載。目前尚無正式 Release。
-- [原始碼 ZIP](https://github.com/ddmmbb-2/CrossDesk/archive/refs/heads/main.zip)
+- [GitHub Releases](https://github.com/ddmmbb-2/DeskKVM/releases)：若有發布預編譯 EXE，可由此下載。目前尚無正式 Release。
+- [原始碼 ZIP](https://github.com/ddmmbb-2/DeskKVM/archive/refs/heads/main.zip)
 
 ### 自行編譯
 
@@ -42,8 +44,8 @@ CrossDesk 著重日常桌面操作及清晰的文字顯示，而非高變動畫�
 在 CMD 執行：
 
 ```bat
-git clone https://github.com/ddmmbb-2/CrossDesk.git
-cd CrossDesk
+git clone https://github.com/ddmmbb-2/DeskKVM.git
+cd DeskKVM
 cargo check --all-targets
 cargo test --locked
 cargo build --locked --release
@@ -57,7 +59,7 @@ cargo build --locked --release
 
 ### 1. 首次配對
 
-1. 兩台電腦連到同一區網，使用相同版本的 CrossDesk。
+1. 兩台電腦連到同一區網，使用相同版本的 DeskKVM。
 2. 在兩端開啟程式。若 Windows 防火牆詢問，僅允許私人網路。
 3. 由其中一台在「附近電腦」選擇對方，發起配對。
 4. 確認兩台顯示的六位數驗證碼一致，雙方再允許。
@@ -84,7 +86,7 @@ cargo build --locked --release
       ◄─────────── 滑鼠向左返回
 ```
 
-將滑鼠推到指定邊緣並繼續向外移動，CrossDesk 會自動顯示對方桌面並接管輸入。反方向推出入口邊緣即可回到本機。若兩台螢幕長寬比不同，遠端畫面會等比例顯示並可能保留黑邊。
+將滑鼠推到指定邊緣並繼續向外移動，DeskKVM 會自動顯示對方桌面並接管輸入。反方向推出入口邊緣即可回到本機。若兩台螢幕長寬比不同，遠端畫面會等比例顯示並可能保留黑邊。
 
 ### 3. 緊急返回
 
@@ -143,7 +145,7 @@ cargo build --locked --release
 - 畫面不保存至磁碟。檔案接收會進行 SHA-256 完整性校驗，但不代表檔案無惡意內容。
 - 尚未經獨立安全審查，不建議部署於不受信任或對外可達的網路。
 
-程式資料預設保存於 EXE 旁的 `CrossDesk-data`：
+v0.6.0 的程式資料仍保存於 EXE 旁的 `CrossDesk-data`（請勿自行改名，以免失去原有設定及信任資料）：
 
 | 檔案或目錄 | 用途 |
 | --- | --- |
@@ -169,7 +171,7 @@ cargo build --locked --release
 - [ROADMAP.md](ROADMAP.md)：開發歷程與後續規劃。
 - [TESTING.md](TESTING.md)：測試流程及實機驗收清單。
 - [AGENTS.md](AGENTS.md)：專案開發規範與 LLM 維護指引。
-- [Issues](https://github.com/ddmmbb-2/CrossDesk/issues)：問題回報及建議。
+- [Issues](https://github.com/ddmmbb-2/DeskKVM/issues)：問題回報及建議。
 
 ## 授權
 
@@ -177,4 +179,4 @@ cargo build --locked --release
 
 ---
 
-CrossDesk 的設計目標：讓操作另一台電腦，就像滑鼠移到自己的另一個螢幕一樣自然。
+DeskKVM 的設計目標：讓操作另一台電腦，就像滑鼠移到自己的另一個螢幕一樣自然。
